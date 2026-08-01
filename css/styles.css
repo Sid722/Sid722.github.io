@@ -1,31 +1,123 @@
-/* Hero sizing + background */
-#home{
-  position: relative;
-  height: clamp(420px, 65vh, 760px);
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
-  overflow: hidden;
+:root {
+  --background: #f7f7f4;
+  --text: #191919;
+  --muted: #6f6f69;
+  --border: #deded8;
+  --max-width: 760px;
 }
 
-/* Let the ripples canvas sit above the background */
-#home canvas.jquery-ripples{
-  position: absolute !important;
-  inset: 0;
-  z-index: 1;                /* ripples visible */
+* {
+  box-sizing: border-box;
 }
 
-/* Overlay above the canvas but click-through */
-#home .overlay{
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.35);  /* keep it semi-transparent */
-  z-index: 2;
-  pointer-events: none;          /* critical: don't block mouse */
+html {
+  scroll-behavior: smooth;
 }
 
-/* Make the text appear on top */
-#home .container{
-  position: relative;
-  z-index: 3;
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+a:hover {
+  opacity: 0.6;
+}
+
+.page {
+  width: min(calc(100% - 40px), var(--max-width));
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 38px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+.name {
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.intro {
+  margin: auto 0;
+  padding: 110px 0;
+}
+
+.intro h1 {
+  margin: 0 0 38px;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.intro p {
+  max-width: 640px;
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+footer {
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (max-width: 620px) {
+  .page {
+    padding: 24px 0;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .links {
+    gap: 14px;
+  }
+
+  .intro {
+    padding: 90px 0;
+  }
 }
