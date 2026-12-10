@@ -160,6 +160,10 @@ a:hover {
   text-underline-offset: 3px;
 }
 
+.project-title {
+  color: var(--text);
+}
+
 .project-upcoming .project-head span {
   color: var(--muted);
 }
