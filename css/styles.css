@@ -95,6 +95,7 @@ a:hover {
   line-height: 1.45;
 }
 
+.intro h1 + p,
 .intro p + p {
   margin-top: 20px;
 }
@@ -104,6 +105,83 @@ a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+
+.section {
+  margin-top: 64px;
+}
+
+.section h2 {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.project-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project + .project,
+.entry + .entry {
+  margin-top: 28px;
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.project-head a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.project p,
+.entry p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.project p a,
+.entry p a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.project-upcoming .project-head span {
+  color: var(--muted);
+}
+
+.tag,
+.entry time {
+  color: var(--muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.entry h2 {
+  margin: 4px 0 0;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.links a[aria-current="page"] {
+  color: var(--text);
 }
 
 .social-links {
@@ -117,10 +195,6 @@ a:hover {
 .social-links a {
   color: var(--muted);
   font-size: 0.95rem;
-}
-
-footer {
-  display: none;
 }
 
 :focus-visible {
@@ -155,6 +229,10 @@ footer {
   .intro h1,
   .intro p {
     font-size: 1.05rem;
+  }
+
+  .section {
+    margin-top: 48px;
   }
 
   .social-links {
